@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Our Services | GET FIT GYM</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                      "background": "#131313",
+                      "on-background": "#e5e2e1",
+                      "surface": "#131313",
+                      "on-surface": "#e5e2e1",
+                      "surface-variant": "#353534",
+                      "on-surface-variant": "#e6beb2",
+                      "surface-container-lowest": "#0e0e0e",
+                      "surface-container-low": "#1c1b1b",
+                      "surface-container": "#201f1f",
+                      "surface-container-high": "#2a2a2a",
+                      "surface-container-highest": "#353534",
+                      "primary": "#ffb59e",
+                      "on-primary": "#5e1700",
+                      "primary-container": "#ff571a",
+                      "on-primary-container": "#521300",
+                      "secondary-container": "#474746",
+              },
+              spacing: {
+                      "margin-desktop": "64px",
+                      "lg": "48px",
+                      "xl": "80px",
+                      "md": "24px",
+                      "margin-mobile": "16px",
+                      "sm": "12px",
+                      "base": "8px"
+              },
+              fontFamily: {
+                      "headline-md": ["Montserrat"],
+                      "display-lg": ["Montserrat"],
+                      "headline-lg": ["Montserrat"],
+                      "body-md": ["Inter"],
+                      "label-bold": ["Inter"],
+                      "body-lg": ["Inter"]
+              }
+            }
+          }
+        }
+    </script>
+    <style>
+        .kinetic-button {
+            box-shadow: 0px 4px 20px rgba(255, 77, 0, 0.3);
+        }
+        .surface-card {
+            border: 1px solid #2C2C2C;
+        }
+        .service-image-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .service-image-container img {
+            transition: transform 0.5s ease;
+        }
+        .surface-card:hover .service-image-container img {
+            transform: scale(1.05);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-base antialiased overflow-x-hidden">
+
+<!-- TopNavBar Component -->
+<header class="bg-surface/90 backdrop-blur-md fixed top-0 w-full z-50 border-b border-secondary-container shadow-md">
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop flex justify-between items-center h-20">
+        <a href="index.html" class="font-headline-lg text-2xl font-black tracking-tighter text-primary">GET FIT GYM</a>
+        <nav class="hidden md:flex space-x-8 items-center">
+            <a class="font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" href="index.html">Home</a>
+            <a class="font-label-bold text-sm text-primary border-b-2 border-primary pb-1" href="services.html">Services</a>
+            <a class="font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" href="index.html#trainers">Trainers</a>
+            <a class="font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" href="index.html#pricing">Pricing</a>
+            <a class="font-label-bold text-sm text-on-surface-variant hover:text-primary transition-colors" href="index.html#contact">Contact</a>
+        </nav>
+        <button class="hidden md:block bg-[#FF4D00] text-white font-label-bold text-sm px-6 py-2 rounded kinetic-button uppercase tracking-wider hover:opacity-90 transition-opacity">JOIN NOW</button>
+        <button class="md:hidden text-primary">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+</header>
+
+<!-- Services Hero Section -->
+<section class="relative h-[40vh] min-h-[400px] flex items-center justify-center pt-20 overflow-hidden border-b border-secondary-container">
+    <div class="absolute inset-0 z-0 bg-[#000]">
+        <img alt="Athlete training with battle ropes" class="w-full h-full object-cover opacity-20 mix-blend-luminosity" src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=2069&auto=format&fit=crop"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop text-center">
+        <h1 class="font-display-lg text-4xl md:text-6xl font-extrabold uppercase text-on-background mb-4 transform -skew-x-6">Our <span class="text-[#FF4D00]">Services</span></h1>
+        <p class="font-body-lg text-lg text-on-surface-variant max-w-2xl mx-auto">Beyond the basic gym floor. Discover our comprehensive suite of professional coaching, recovery, and specialized training programs.</p>
+    </div>
+</section>
+
+<!-- Comprehensive Services Grid with Images -->
+<section class="py-20 bg-background">
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Service 1: Personal Training -->
+            <div class="surface-card bg-surface-container-low rounded overflow-hidden flex flex-col hover:border-[#FF4D00] transition-colors duration-300">
+                <div class="service-image-container h-48 w-full bg-surface-container">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=2070&auto=format&fit=crop" alt="Personal Training" class="w-full h-full object-cover opacity-80"/>
+                    <div class="absolute bottom-4 left-4 bg-background/90 p-2 rounded-full text-[#FF4D00]">
+                        <span class="material-symbols-outlined text-2xl block">fitness_center</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="font-headline-md text-xl font-bold text-on-background mb-3 uppercase">Elite Personal Training</h3>
+                    <p class="font-body-md text-on-surface-variant mb-6 flex-1">Work 1-on-1 with certified specialists. We analyze your biomechanics and engineer a highly specific roadmap to hit your exact goals.</p>
+                    <ul class="space-y-2 text-sm text-on-surface-variant mt-auto border-t border-secondary-container pt-4">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> Biomechanical screening</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> Goal-specific programming</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 2: Group Classes -->
+            <div class="surface-card bg-surface-container-low rounded overflow-hidden flex flex-col hover:border-[#FF4D00] transition-colors duration-300">
+                <div class="service-image-container h-48 w-full bg-surface-container">
+                    <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=2069&auto=format&fit=crop" alt="Group Training" class="w-full h-full object-cover opacity-80"/>
+                    <div class="absolute bottom-4 left-4 bg-background/90 p-2 rounded-full text-[#FF4D00]">
+                        <span class="material-symbols-outlined text-2xl block">groups</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="font-headline-md text-xl font-bold text-on-background mb-3 uppercase">High-Intensity Group</h3>
+                    <p class="font-body-md text-on-surface-variant mb-6 flex-1">Harness the power of community. Our group sessions combine metabolic conditioning and functional strength to push your limits.</p>
+                    <ul class="space-y-2 text-sm text-on-surface-variant mt-auto border-t border-secondary-container pt-4">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> CrossFit & HIIT modalities</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> 15+ classes offered weekly</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 3: Recovery & Mobility -->
+            <div class="surface-card bg-surface-container-low rounded overflow-hidden flex flex-col hover:border-[#FF4D00] transition-colors duration-300">
+                <div class="service-image-container h-48 w-full bg-surface-container">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop" alt="Recovery and Stretching" class="w-full h-full object-cover opacity-80"/>
+                    <div class="absolute bottom-4 left-4 bg-background/90 p-2 rounded-full text-[#FF4D00]">
+                        <span class="material-symbols-outlined text-2xl block">spa</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="font-headline-md text-xl font-bold text-on-background mb-3 uppercase">Recovery Suite</h3>
+                    <p class="font-body-md text-on-surface-variant mb-6 flex-1">True progress happens when you recover. Access our state-of-the-art tools to reduce inflammation and improve tissue quality.</p>
+                    <ul class="space-y-2 text-sm text-on-surface-variant mt-auto border-t border-secondary-container pt-4">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> Infrared Saunas & Cold Plunge</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> Percussion Therapy Tools</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 4: Nutrition Planning -->
+            <div class="surface-card bg-surface-container-low rounded overflow-hidden flex flex-col hover:border-[#FF4D00] transition-colors duration-300">
+                <div class="service-image-container h-48 w-full bg-surface-container">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=2053&auto=format&fit=crop" alt="Healthy Nutrition" class="w-full h-full object-cover opacity-80"/>
+                    <div class="absolute bottom-4 left-4 bg-background/90 p-2 rounded-full text-[#FF4D00]">
+                        <span class="material-symbols-outlined text-2xl block">restaurant_menu</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="font-headline-md text-xl font-bold text-on-background mb-3 uppercase">Performance Nutrition</h3>
+                    <p class="font-body-md text-on-surface-variant mb-6 flex-1">You can't out-train a bad diet. Our registered dietitians build macro-based protocols designed to support your physical goals.</p>
+                    <ul class="space-y-2 text-sm text-on-surface-variant mt-auto border-t border-secondary-container pt-4">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> Custom macro & micro planning</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> Pre/Post-workout strategies</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 5: Olympic Weightlifting -->
+            <div class="surface-card bg-surface-container-low rounded overflow-hidden flex flex-col hover:border-[#FF4D00] transition-colors duration-300">
+                <div class="service-image-container h-48 w-full bg-surface-container">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop" alt="Olympic Weightlifting" class="w-full h-full object-cover opacity-80"/>
+                    <div class="absolute bottom-4 left-4 bg-background/90 p-2 rounded-full text-[#FF4D00]">
+                        <span class="material-symbols-outlined text-2xl block">sports_gymnastics</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="font-headline-md text-xl font-bold text-on-background mb-3 uppercase">Olympic Lifting Clinics</h3>
+                    <p class="font-body-md text-on-surface-variant mb-6 flex-1">Master the Snatch and Clean & Jerk. Barbell clubs focused strictly on explosive power, speed, and technical precision.</p>
+                    <ul class="space-y-2 text-sm text-on-surface-variant mt-auto border-t border-secondary-container pt-4">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> Dedicated lifting platforms</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> Video breakdown & analysis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Service 6: In-House Physiotherapy -->
+            <div class="surface-card bg-surface-container-low rounded overflow-hidden flex flex-col hover:border-[#FF4D00] transition-colors duration-300">
+                <div class="service-image-container h-48 w-full bg-surface-container">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop" alt="Physiotherapy" class="w-full h-full object-cover opacity-80"/>
+                    <div class="absolute bottom-4 left-4 bg-background/90 p-2 rounded-full text-[#FF4D00]">
+                        <span class="material-symbols-outlined text-2xl block">medical_services</span>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="font-headline-md text-xl font-bold text-on-background mb-3 uppercase">Physical Therapy</h3>
+                    <p class="font-body-md text-on-surface-variant mb-6 flex-1">Train smart, rehab effectively. Our Doctors of Physical Therapy help you navigate around injuries and correct imbalances.</p>
+                    <ul class="space-y-2 text-sm text-on-surface-variant mt-auto border-t border-secondary-container pt-4">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> Injury diagnostics & triage</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-[#FF4D00] text-base">check</span> Return-to-play programming</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Showcase Section -->
+<section class="py-20 bg-surface-container border-y border-secondary-container" id="gallery">
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div>
+                <h2 class="font-headline-lg text-4xl font-bold uppercase text-on-background mb-4">Facility <span class="text-[#FF4D00]">Highlights</span></h2>
+                <p class="font-body-md text-on-surface-variant max-w-xl">Take a closer look at the world-class equipment and elite training zones available to our members.</p>
+            </div>
+            <a href="index.html#contact" class="hidden md:inline-block border-b-2 border-[#FF4D00] text-[#FF4D00] font-label-bold uppercase tracking-wider pb-1 hover:text-white hover:border-white transition-colors duration-300">Book a Tour</a>
+        </div>
+        
+        <!-- Masonry Grid Gallery -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid gap-4">
+                <img class="h-auto max-w-full rounded surface-card hover:opacity-80 transition-opacity cursor-pointer" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2070&auto=format&fit=crop" alt="Heavy dumbells rack">
+                <img class="h-auto max-w-full rounded surface-card hover:opacity-80 transition-opacity cursor-pointer" src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop" alt="Rings and gymnastic equipment">
+            </div>
+            <div class="grid gap-4">
+                <img class="h-auto max-w-full rounded surface-card hover:opacity-80 transition-opacity cursor-pointer" src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=2075&auto=format&fit=crop" alt="Main gym floor and turf">
+                <img class="h-auto max-w-full rounded surface-card hover:opacity-80 transition-opacity cursor-pointer" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=2070&auto=format&fit=crop" alt="Luxury locker room setup">
+            </div>
+            <div class="grid gap-4">
+                <img class="h-auto max-w-full rounded surface-card hover:opacity-80 transition-opacity cursor-pointer" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop" alt="Dark gym mood lighting">
+                <img class="h-auto max-w-full rounded surface-card hover:opacity-80 transition-opacity cursor-pointer" src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop" alt="Cardio equipment area">
+            </div>
+        </div>
+        
+        <div class="mt-8 text-center md:hidden">
+            <a href="index.html#contact" class="inline-block border-b-2 border-[#FF4D00] text-[#FF4D00] font-label-bold uppercase tracking-wider pb-1 hover:text-white hover:border-white transition-colors duration-300">Book a Tour</a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="py-20 bg-[#FF4D00]">
+    <div class="max-w-4xl mx-auto px-margin-mobile md:px-margin-desktop text-center">
+        <h2 class="font-headline-lg text-4xl font-bold uppercase text-white mb-6">Ready to Transform Your Routine?</h2>
+        <p class="font-body-md text-white/90 mb-10 text-lg">Whether you need elite 1-on-1 coaching or access to the best recovery tools in the city, Get Fit Gym is your ultimate performance partner.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="index.html#pricing" class="bg-background text-on-background font-label-bold px-8 py-4 rounded uppercase tracking-wider hover:bg-surface-container-high transition-colors text-center shadow-lg">View Pricing Plans</a>
+            <a href="index.html#contact" class="bg-transparent border border-white text-white font-label-bold px-8 py-4 rounded uppercase tracking-wider hover:bg-white/10 transition-colors text-center">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-background border-t border-secondary-container py-8">
+    <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="font-headline-lg text-xl font-black tracking-tighter text-on-surface-variant">GET FIT GYM</div>
+        <p class="text-sm text-on-surface-variant">© 2026 Get Fit Gym. All rights reserved.</p>
+        <div class="flex gap-4">
+            <a href="#" class="text-on-surface-variant hover:text-[#FF4D00] transition-colors"><span class="material-symbols-outlined">share</span></a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

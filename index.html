@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>GET FIT GYM – Elevate Your Kinetic Potential</title>
+  <meta name="description" content="Experience the pinnacle of professional-grade fitness at Get Fit Gym. Premium training, expert coaches, and a luxury environment designed for results."/>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="./styles.css">
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background":                "#131313",
+            "on-background":             "#e5e2e1",
+            "surface":                   "#131313",
+            "on-surface":                "#e5e2e1",
+            "surface-variant":           "#353534",
+            "on-surface-variant":        "#e6beb2",
+            "surface-container-lowest":  "#0e0e0e",
+            "surface-container-low":     "#1c1b1b",
+            "surface-container":         "#201f1f",
+            "surface-container-high":    "#2a2a2a",
+            "surface-container-highest": "#353534",
+            "primary":                   "#ffb59e",
+            "on-primary":                "#5e1700",
+            "primary-container":         "#ff571a",
+            "on-primary-container":      "#521300",
+            "secondary-container":       "#474746",
+            "brand":                     "#FF4D00",
+          },
+          fontFamily: {
+            display: ["Montserrat", "sans-serif"],
+            body:    ["Inter", "sans-serif"],
+          },
+          keyframes: {
+            "pulse-dot":   { "0%,100%": { transform:"scale(1)", opacity:"1" }, "50%": { transform:"scale(1.6)", opacity:"0.6" } },
+            "badge-glow":  { "0%,100%": { boxShadow:"0 0 0 rgba(255,77,0,0)" }, "50%": { boxShadow:"0 0 22px rgba(255,77,0,0.45)" } },
+            "slide-up":    { "0%": { transform:"translateY(30px)", opacity:"0" }, "100%": { transform:"translateY(0)", opacity:"1" } },
+            "fade-in":     { "0%": { opacity:"0" }, "100%": { opacity:"1" } },
+            "progress-bar":{ "0%": { width:"0%" }, "100%": { width:"100%" } },
+            "float":       { "0%,100%": { transform:"translateY(0)" }, "50%": { transform:"translateY(-8px)" } },
+            "shimmer":     { "0%": { backgroundPosition:"-200% 0" }, "100%": { backgroundPosition:"200% 0" } },
+          },
+          animation: {
+            "pulse-dot":  "pulse-dot 2.2s ease-in-out infinite",
+            "badge-glow": "badge-glow 3s ease-in-out infinite",
+            "slide-up":   "slide-up 0.7s cubic-bezier(0.16,1,0.3,1) both",
+            "fade-in":    "fade-in 0.8s ease both",
+            "float":      "float 4s ease-in-out infinite",
+          },
+          transitionTimingFunction: {
+            spring: "cubic-bezier(0.16, 1, 0.3, 1)",
+          },
+        }
+      }
+    }
+  </script>
+
+  
+</head>
+
+<body class="bg-background text-on-background font-body antialiased overflow-x-hidden">
+
+<!-- ══ Scroll Progress Bar ══ -->
+<div id="scroll-progress"></div>
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-spring
+                            bg-background/60 backdrop-blur-xl border-b border-secondary-container/30 h-20">
+  <div class="max-w-7xl mx-auto px-4 md:px-16 h-full flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="index.html" class="font-display text-2xl font-black tracking-tighter text-brand flex items-center gap-1 group">
+      GET FIT GYM<span class="logo-dot group-hover:scale-125 transition-transform duration-300"></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="index.html" class="nav-link-hover nav-link-active relative font-body text-xs font-semibold tracking-widest uppercase text-brand flex items-center gap-1.5 transition-colors duration-300">
+        <span class="material-symbols-outlined text-base">home</span>Home
+      </a>
+      <a href="services.html" class="nav-link-hover relative font-body text-xs font-semibold tracking-widest uppercase text-on-surface-variant hover:text-brand flex items-center gap-1.5 transition-colors duration-300">
+        <span class="material-symbols-outlined text-base">fitness_center</span>Services
+      </a>
+      <a href="#reviews" class="nav-link-hover relative font-body text-xs font-semibold tracking-widest uppercase text-on-surface-variant hover:text-brand flex items-center gap-1.5 transition-colors duration-300">
+        <span class="material-symbols-outlined text-base">star</span>Reviews
+      </a>
+      <a href="#faq" class="nav-link-hover relative font-body text-xs font-semibold tracking-widest uppercase text-on-surface-variant hover:text-brand flex items-center gap-1.5 transition-colors duration-300">
+        <span class="material-symbols-outlined text-base">help_outline</span>FAQ
+      </a>
+      <a href="#contact" class="nav-link-hover relative font-body text-xs font-semibold tracking-widest uppercase text-on-surface-variant hover:text-brand flex items-center gap-1.5 transition-colors duration-300">
+        <span class="material-symbols-outlined text-base">mail</span>Contact
+      </a>
+    </nav>
+
+    <!-- Desktop CTA -->
+    <button class="hidden md:flex items-center gap-2 glow-btn bg-brand text-white font-body text-xs font-bold tracking-widest uppercase px-6 py-2.5 rounded overflow-hidden relative group">
+      <span class="absolute inset-0 bg-white/10 translate-x-[-110%] skew-x-12 group-hover:translate-x-[110%] transition-transform duration-500"></span>
+      <span class="material-symbols-outlined text-base">rocket_launch</span>JOIN NOW
+    </button>
+
+    <!-- Hamburger -->
+    <button id="hamburger" aria-label="Toggle menu" aria-expanded="false"
+            class="md:hidden flex flex-col items-center justify-center w-11 h-11 gap-1.5 rounded-lg hover:bg-brand/10 transition-colors duration-300">
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+      <span class="ham-line"></span>
+    </button>
+  </div>
+</header>
+
+<!-- ══ Mobile Menu Backdrop ══ -->
+<div id="backdrop" class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-400"></div>
+
+<!-- ══ Mobile Drawer ══ -->
+<div id="mobile-menu"
+     class="mob-open-container fixed top-0 right-0 z-50 h-full w-80 max-w-[85vw] bg-surface-container-lowest border-l border-brand/15
+            translate-x-full transition-transform duration-500 ease-spring flex flex-col pt-24 px-8 pb-10 overflow-y-auto">
+
+  <!-- Close Button -->
+  <button id="close-menu" aria-label="Close menu"
+          class="absolute top-5 right-5 w-10 h-10 flex items-center justify-center rounded-full border border-secondary-container text-on-surface-variant hover:border-brand hover:text-brand transition-all duration-300">
+    <span class="material-symbols-outlined text-xl">close</span>
+  </button>
+
+  <!-- Mobile Nav Links -->
+  <nav class="mob-open flex flex-col" id="mob-nav">
+    <a href="index.html"    class="mob-link flex items-center gap-3 py-4 border-b border-secondary-container/40 font-display text-xl font-black uppercase text-brand tracking-tight hover:text-brand/80 transition-colors">
+      <span class="material-symbols-outlined text-xl text-brand">home</span>Home
+    </a>
+    <a href="services.html" class="mob-link flex items-center gap-3 py-4 border-b border-secondary-container/40 font-display text-xl font-black uppercase text-on-surface-variant hover:text-brand transition-colors">
+      <span class="material-symbols-outlined text-xl text-brand">fitness_center</span>Services
+    </a>
+    <a href="#reviews"      class="mob-link flex items-center gap-3 py-4 border-b border-secondary-container/40 font-display text-xl font-black uppercase text-on-surface-variant hover:text-brand transition-colors">
+      <span class="material-symbols-outlined text-xl text-brand">star</span>Reviews
+    </a>
+    <a href="#faq"          class="mob-link flex items-center gap-3 py-4 border-b border-secondary-container/40 font-display text-xl font-black uppercase text-on-surface-variant hover:text-brand transition-colors">
+      <span class="material-symbols-outlined text-xl text-brand">help_outline</span>FAQ
+    </a>
+    <a href="#contact"      class="mob-link flex items-center gap-3 py-4 border-b border-secondary-container/40 font-display text-xl font-black uppercase text-on-surface-variant hover:text-brand transition-colors">
+      <span class="material-symbols-outlined text-xl text-brand">mail</span>Contact
+    </a>
+
+    <!-- Mobile CTA -->
+    <button class="mob-cta mt-6 flex items-center justify-center gap-2 glow-btn bg-brand text-white font-body text-sm font-bold tracking-widest uppercase py-3.5 rounded">
+      <span class="material-symbols-outlined text-base">rocket_launch</span>JOIN NOW
+    </button>
+
+    <!-- Mobile Social Links -->
+    <div class="mob-socials flex gap-3 mt-6">
+      <a href="#" aria-label="Instagram" class="social-btn w-10 h-10 flex items-center justify-center rounded-full border border-secondary-container text-on-surface-variant hover:bg-[#E1306C] hover:border-[#E1306C] hover:text-white">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="#" aria-label="Facebook" class="social-btn w-10 h-10 flex items-center justify-center rounded-full border border-secondary-container text-on-surface-variant hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </a>
+      <a href="#" aria-label="YouTube" class="social-btn w-10 h-10 flex items-center justify-center rounded-full border border-secondary-container text-on-surface-variant hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="#" aria-label="TikTok" class="social-btn w-10 h-10 flex items-center justify-center rounded-full border border-secondary-container text-on-surface-variant hover:bg-on-background hover:border-on-background hover:text-background">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      </a>
+    </div>
+  </nav>
+</div>
+
+<!-- ══════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════ -->
+<section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+  <!-- BG image -->
+  <div class="absolute inset-0 z-0 bg-black">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop"
+         alt="Premium gym facility" class="w-full h-full object-cover opacity-25 mix-blend-luminosity"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-background/60 via-transparent to-background/60"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-16 text-center">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 badge-glow bg-brand/10 border border-brand/30 text-brand text-xs font-bold tracking-widest uppercase px-4 py-2 rounded-full mb-6 reveal">
+      <span class="material-symbols-outlined text-sm">bolt</span>
+      Premium Fitness Experience
+    </div>
+
+    <h1 class="reveal font-display text-5xl sm:text-6xl md:text-8xl font-black uppercase text-on-background mb-6 leading-[0.9] tracking-tight delay-100">
+      Elevate Your<br/>
+      <span class="gradient-text">Kinetic Potential</span>
+    </h1>
+
+    <p class="reveal font-body text-base md:text-lg text-on-surface-variant max-w-2xl mx-auto mb-10 leading-relaxed delay-200">
+      Experience the pinnacle of professional-grade fitness. Precision engineering meets raw athletic power in a luxury environment engineered for results.
+    </p>
+
+    <div class="reveal flex flex-col sm:flex-row gap-4 justify-center items-center delay-300">
+      <button class="glow-btn bg-brand text-white font-body text-sm font-bold tracking-widest uppercase px-8 py-4 rounded flex items-center gap-2.5 relative overflow-hidden group">
+        <span class="absolute inset-0 bg-white/10 translate-x-[-110%] skew-x-12 group-hover:translate-x-[110%] transition-transform duration-500"></span>
+        <span class="material-symbols-outlined text-lg">emoji_events</span>
+        Explore Memberships
+      </button>
+      <button class="flex items-center gap-2.5 border-2 border-white/30 text-white font-body text-sm font-bold tracking-widest uppercase px-8 py-4 rounded hover:border-brand hover:bg-brand/10 transition-all duration-300 group">
+        <span class="material-symbols-outlined text-lg group-hover:text-brand transition-colors">calendar_month</span>
+        View Schedule
+      </button>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="reveal absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 delay-500">
+      <span class="text-on-surface-variant/50 text-xs font-semibold tracking-widest uppercase">Scroll</span>
+      <div class="w-px h-10 bg-gradient-to-b from-brand/60 to-transparent float-anim"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     STATS SECTION
+══════════════════════════════════════ -->
+<section class="py-16 bg-surface-container-lowest border-y border-secondary-container">
+  <div class="max-w-7xl mx-auto px-4 md:px-16">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div class="reveal">
+        <div class="font-display text-5xl font-black gradient-text mb-2">500+</div>
+        <div class="font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-brand text-base">people</span>Active Members
+        </div>
+      </div>
+      <div class="reveal delay-100">
+        <div class="font-display text-5xl font-black gradient-text mb-2">50+</div>
+        <div class="font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-brand text-base">verified_user</span>Expert Trainers
+        </div>
+      </div>
+      <div class="reveal delay-200">
+        <div class="font-display text-5xl font-black gradient-text mb-2">24/7</div>
+        <div class="font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-brand text-base">schedule</span>Facility Access
+        </div>
+      </div>
+      <div class="reveal delay-300">
+        <div class="font-display text-5xl font-black gradient-text mb-2">10k</div>
+        <div class="font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-brand text-base">straighten</span>Sq Ft Space
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SERVICES SECTION
+══════════════════════════════════════ -->
+<section class="py-24 bg-background" id="services">
+  <div class="max-w-7xl mx-auto px-4 md:px-16">
+    <!-- Section header -->
+    <div class="text-center mb-16">
+      <div class="reveal flex items-center justify-center gap-3 mb-4">
+        <div class="h-px w-12 bg-gradient-to-r from-transparent to-brand/60"></div>
+        <span class="material-symbols-outlined text-brand">fitness_center</span>
+        <div class="h-px w-12 bg-gradient-to-l from-transparent to-brand/60"></div>
+      </div>
+      <h2 class="reveal font-display text-4xl md:text-5xl font-black uppercase text-on-background mb-4">
+        Premium <span class="gradient-text">Services</span>
+      </h2>
+      <p class="reveal font-body text-on-surface-variant max-w-xl mx-auto delay-100">
+        Comprehensive fitness solutions tailored to elevate your performance to the next level.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card-lift reveal border border-[#2C2C2C] bg-surface-container-low p-8 rounded-xl delay-100">
+        <div class="w-14 h-14 rounded-xl bg-brand/10 flex items-center justify-center mb-6 border border-brand/20">
+          <span class="material-symbols-outlined text-brand text-3xl">fitness_center</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-on-background mb-3">Personal Training</h3>
+        <p class="font-body text-on-surface-variant text-sm leading-relaxed">One-on-one coaching with elite athletes to maximize your results and master technique.</p>
+        <a href="services.html" class="mt-5 inline-flex items-center gap-1.5 text-brand text-xs font-bold tracking-widest uppercase hover:gap-3 transition-all duration-300">
+          Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="card-lift reveal border border-[#2C2C2C] bg-surface-container-low p-8 rounded-xl delay-200">
+        <div class="w-14 h-14 rounded-xl bg-brand/10 flex items-center justify-center mb-6 border border-brand/20">
+          <span class="material-symbols-outlined text-brand text-3xl">groups</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-on-background mb-3">Group Classes</h3>
+        <p class="font-body text-on-surface-variant text-sm leading-relaxed">High-intensity group sessions designed to push your limits in a motivating environment.</p>
+        <a href="services.html" class="mt-5 inline-flex items-center gap-1.5 text-brand text-xs font-bold tracking-widest uppercase hover:gap-3 transition-all duration-300">
+          Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="card-lift reveal border border-[#2C2C2C] bg-surface-container-low p-8 rounded-xl delay-300">
+        <div class="w-14 h-14 rounded-xl bg-brand/10 flex items-center justify-center mb-6 border border-brand/20">
+          <span class="material-symbols-outlined text-brand text-3xl">restaurant_menu</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-on-background mb-3">Nutrition Plans</h3>
+        <p class="font-body text-on-surface-variant text-sm leading-relaxed">Customized macro & micro-nutrient planning to fuel your body and accelerate recovery.</p>
+        <a href="services.html" class="mt-5 inline-flex items-center gap-1.5 text-brand text-xs font-bold tracking-widest uppercase hover:gap-3 transition-all duration-300">
+          Learn More <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <a href="services.html" class="inline-flex items-center gap-2.5 border-2 border-brand text-brand font-body text-sm font-bold tracking-widest uppercase px-8 py-3.5 rounded hover:bg-brand hover:text-white transition-all duration-300 group">
+        <span class="material-symbols-outlined text-base">grid_view</span>
+        View All Services
+        <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     GALLERY SECTION
+══════════════════════════════════════ -->
+<section class="py-24 bg-surface-container border-t border-secondary-container" id="gallery">
+  <div class="max-w-7xl mx-auto px-4 md:px-16">
+    <div class="text-center mb-16">
+      <div class="reveal flex items-center justify-center gap-3 mb-4">
+        <div class="h-px w-12 bg-gradient-to-r from-transparent to-brand/60"></div>
+        <span class="material-symbols-outlined text-brand">photo_library</span>
+        <div class="h-px w-12 bg-gradient-to-l from-transparent to-brand/60"></div>
+      </div>
+      <h2 class="reveal font-display text-4xl md:text-5xl font-black uppercase text-on-background mb-4">
+        Our <span class="gradient-text">Facility</span>
+      </h2>
+      <p class="reveal font-body text-on-surface-variant max-w-xl mx-auto delay-100">
+        Take a look inside our state-of-the-art training environment.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="reveal reveal-left col-span-2 row-span-2 img-zoom overflow-hidden rounded-xl border border-[#2C2C2C]">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=2075&auto=format&fit=crop"
+             alt="Main gym floor" class="w-full h-64 md:h-full object-cover"/>
+      </div>
+      <div class="reveal col-span-2 md:col-span-1 img-zoom overflow-hidden rounded-xl border border-[#2C2C2C] delay-100">
+        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2070&auto=format&fit=crop"
+             alt="Weight training area" class="w-full h-48 object-cover"/>
+      </div>
+      <div class="reveal col-span-2 md:col-span-1 img-zoom overflow-hidden rounded-xl border border-[#2C2C2C] delay-200">
+        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop"
+             alt="Cardio zone" class="w-full h-48 object-cover"/>
+      </div>
+      <div class="reveal reveal-right col-span-2 img-zoom overflow-hidden rounded-xl border border-[#2C2C2C] delay-300">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=2070&auto=format&fit=crop"
+             alt="Premium locker room" class="w-full h-48 object-cover"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     REVIEWS SECTION
+══════════════════════════════════════ -->
+<section class="py-24 bg-background border-y border-secondary-container" id="reviews">
+  <div class="max-w-7xl mx-auto px-4 md:px-16">
+    <div class="text-center mb-16">
+      <div class="reveal flex items-center justify-center gap-3 mb-4">
+        <div class="h-px w-12 bg-gradient-to-r from-transparent to-brand/60"></div>
+        <span class="material-symbols-outlined text-brand">reviews</span>
+        <div class="h-px w-12 bg-gradient-to-l from-transparent to-brand/60"></div>
+      </div>
+      <h2 class="reveal font-display text-4xl md:text-5xl font-black uppercase text-on-background mb-4">
+        Member <span class="gradient-text">Reviews</span>
+      </h2>
+      <p class="reveal font-body text-on-surface-variant delay-100">See what our community has to say.</p>
+    </div>
+
+    <div class="relative">
+      <!-- Arrows -->
+      <button id="prevBtn" class="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center bg-surface-container-high rounded-full border border-secondary-container hover:bg-brand hover:border-brand transition-all duration-300 group -ml-3 md:-ml-6">
+        <span class="material-symbols-outlined text-brand group-hover:text-white transition-colors">chevron_left</span>
+      </button>
+      <button id="nextBtn" class="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center bg-surface-container-high rounded-full border border-secondary-container hover:bg-brand hover:border-brand transition-all duration-300 group -mr-3 md:-mr-6">
+        <span class="material-symbols-outlined text-brand group-hover:text-white transition-colors">chevron_right</span>
+      </button>
+
+      <div class="overflow-hidden px-4">
+        <div id="slider" class="flex transition-transform duration-500 gap-6 ease-[cubic-bezier(0.16,1,0.3,1)]">
+
+          <div class="min-w-full md:min-w-[calc(33.333%-16px)] card-lift border border-[#2C2C2C] bg-surface-container-low p-8 rounded-xl flex flex-col">
+            <div class="flex gap-1 mb-5">
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+            </div>
+            <p class="font-body text-on-surface-variant italic mb-6 text-sm leading-relaxed flex-1">"I've been a member for over 4 years — this is a high-performance training environment unlike any other."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand/20 flex items-center justify-center text-brand font-bold font-display text-sm">M</div>
+              <h4 class="font-body font-semibold text-sm text-on-background">Mekdim B.</h4>
+            </div>
+          </div>
+
+          <div class="min-w-full md:min-w-[calc(33.333%-16px)] card-lift border border-[#2C2C2C] bg-surface-container-low p-8 rounded-xl flex flex-col">
+            <div class="flex gap-1 mb-5">
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+            </div>
+            <p class="font-body text-on-surface-variant italic mb-6 text-sm leading-relaxed flex-1">"Incredibly knowledgeable and welcoming staff — the trainers here are far superior in quality."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand/20 flex items-center justify-center text-brand font-bold font-display text-sm">A</div>
+              <h4 class="font-body font-semibold text-sm text-on-background">Achamyelesh T.</h4>
+            </div>
+          </div>
+
+          <div class="min-w-full md:min-w-[calc(33.333%-16px)] card-lift border border-[#2C2C2C] bg-surface-container-low p-8 rounded-xl flex flex-col">
+            <div class="flex gap-1 mb-5">
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+            </div>
+            <p class="font-body text-on-surface-variant italic mb-6 text-sm leading-relaxed flex-1">"Joining GetFit was one of the best decisions I've made. The trainers are friendly and so committed."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand/20 flex items-center justify-center text-brand font-bold font-display text-sm">L</div>
+              <h4 class="font-body font-semibold text-sm text-on-background">Lina Henok</h4>
+            </div>
+          </div>
+
+          <div class="min-w-full md:min-w-[calc(33.333%-16px)] card-lift border border-[#2C2C2C] bg-surface-container-low p-8 rounded-xl flex flex-col">
+            <div class="flex gap-1 mb-5">
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+              <span class="material-symbols-outlined text-brand text-lg star-filled">star</span>
+            </div>
+            <p class="font-body text-on-surface-variant italic mb-6 text-sm leading-relaxed flex-1">"3 years of membership and it's honestly been a life-changing experience. Totally worth every penny."</p>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand/20 flex items-center justify-center text-brand font-bold font-display text-sm">H</div>
+              <h4 class="font-body font-semibold text-sm text-on-background">Helen M.</h4>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Dots indicator -->
+      <div id="slider-dots" class="flex justify-center gap-2 mt-8"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FAQ SECTION
+══════════════════════════════════════ -->
+<section class="py-24 bg-surface-container-lowest" id="faq">
+  <div class="max-w-3xl mx-auto px-4 md:px-16">
+    <div class="text-center mb-16">
+      <div class="reveal flex items-center justify-center gap-3 mb-4">
+        <div class="h-px w-12 bg-gradient-to-r from-transparent to-brand/60"></div>
+        <span class="material-symbols-outlined text-brand">quiz</span>
+        <div class="h-px w-12 bg-gradient-to-l from-transparent to-brand/60"></div>
+      </div>
+      <h2 class="reveal font-display text-4xl md:text-5xl font-black uppercase text-on-background mb-4">
+        Common <span class="gradient-text">Questions</span>
+      </h2>
+    </div>
+
+    <div class="space-y-4">
+      <!-- FAQ 1 -->
+      <div class="reveal faq-item border border-[#2C2C2C] bg-surface-container-low rounded-xl cursor-pointer hover:border-brand/40 transition-all duration-300 overflow-hidden">
+        <div class="faq-trigger flex justify-between items-center p-6">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-brand text-xl">schedule</span>
+            <h4 class="font-body text-sm font-semibold uppercase tracking-wide text-on-background">What are your staffed hours?</h4>
+          </div>
+          <span class="material-symbols-outlined text-brand text-xl faq-icon transition-transform duration-300">add</span>
+        </div>
+        <div class="faq-body px-6 pb-0">
+          <p class="font-body text-sm text-on-surface-variant pb-6 leading-relaxed">While members have 24/7 keycard access, our expert staff is on-site from 5:00 AM to 10:00 PM Mon–Fri, and 7:00 AM to 8:00 PM on weekends.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="reveal faq-item border border-[#2C2C2C] bg-surface-container-low rounded-xl cursor-pointer hover:border-brand/40 transition-all duration-300 overflow-hidden delay-100">
+        <div class="faq-trigger flex justify-between items-center p-6">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-brand text-xl">pause_circle</span>
+            <h4 class="font-body text-sm font-semibold uppercase tracking-wide text-on-background">Can I freeze my membership?</h4>
+          </div>
+          <span class="material-symbols-outlined text-brand text-xl faq-icon transition-transform duration-300">add</span>
+        </div>
+        <div class="faq-body px-6 pb-0">
+          <p class="font-body text-sm text-on-surface-variant pb-6 leading-relaxed">Yes — you can freeze your membership for up to 3 months per calendar year for medical or travel reasons. A small administrative fee applies.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="reveal faq-item border border-[#2C2C2C] bg-surface-container-low rounded-xl cursor-pointer hover:border-brand/40 transition-all duration-300 overflow-hidden delay-200">
+        <div class="faq-trigger flex justify-between items-center p-6">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-brand text-xl">confirmation_number</span>
+            <h4 class="font-body text-sm font-semibold uppercase tracking-wide text-on-background">Do you offer day passes?</h4>
+          </div>
+          <span class="material-symbols-outlined text-brand text-xl faq-icon transition-transform duration-300">add</span>
+        </div>
+        <div class="faq-body px-6 pb-0">
+          <p class="font-body text-sm text-on-surface-variant pb-6 leading-relaxed">Yes, day passes are available for $25 during staffed hours. If you join within 7 days, the pass fee is credited toward your first month.</p>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="reveal faq-item border border-[#2C2C2C] bg-surface-container-low rounded-xl cursor-pointer hover:border-brand/40 transition-all duration-300 overflow-hidden delay-300">
+        <div class="faq-trigger flex justify-between items-center p-6">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-brand text-xl">sync_alt</span>
+            <h4 class="font-body text-sm font-semibold uppercase tracking-wide text-on-background">Is there a joining fee?</h4>
+          </div>
+          <span class="material-symbols-outlined text-brand text-xl faq-icon transition-transform duration-300">add</span>
+        </div>
+        <div class="faq-body px-6 pb-0">
+          <p class="font-body text-sm text-on-surface-variant pb-6 leading-relaxed">We periodically waive our one-time joining fee for new members. Check our promotions page or ask our team about current offers when you visit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CONTACT SECTION
+══════════════════════════════════════ -->
+<section class="py-24 bg-surface-container border-t border-secondary-container" id="contact">
+  <div class="max-w-7xl mx-auto px-4 md:px-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+
+      <!-- Info -->
+      <div class="reveal reveal-left">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="h-px w-12 bg-gradient-to-r from-transparent to-brand/60"></div>
+          <span class="material-symbols-outlined text-brand">contact_support</span>
+        </div>
+        <h2 class="font-display text-4xl md:text-5xl font-black uppercase text-on-background mb-4">
+          Get in <span class="gradient-text">Touch</span>
+        </h2>
+        <p class="font-body text-on-surface-variant mb-10 leading-relaxed">Ready to elevate your training? Drop us a line or visit the facility.</p>
+
+        <div class="space-y-5">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-brand text-lg">location_on</span>
+            </div>
+            <span class="font-body text-on-surface-variant text-sm">123 Kinetic Way, Iron District, Addis Ababa</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-brand text-lg">phone</span>
+            </div>
+            <span class="font-body text-on-surface-variant text-sm">(555) 123-4567</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-brand text-lg">mail</span>
+            </div>
+            <span class="font-body text-on-surface-variant text-sm">info@getfitgym.com</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-lg bg-brand/10 border border-brand/20 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-brand text-lg">schedule</span>
+            </div>
+            <span class="font-body text-on-surface-variant text-sm">Mon–Fri 5AM–10PM · Weekends 7AM–8PM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal reveal-right delay-100">
+        <form class="border border-[#2C2C2C] bg-surface-container-lowest p-8 rounded-xl flex flex-col gap-5">
+          <div>
+            <label class="block font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-2">Full Name</label>
+            <input type="text" placeholder="John Doe"
+                   class="w-full bg-surface border border-secondary-container rounded-lg p-3 text-sm text-on-surface placeholder-on-surface-variant/40 focus:outline-none focus:border-brand transition-colors duration-300"/>
+          </div>
+          <div>
+            <label class="block font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-2">Email Address</label>
+            <input type="email" placeholder="john@example.com"
+                   class="w-full bg-surface border border-secondary-container rounded-lg p-3 text-sm text-on-surface placeholder-on-surface-variant/40 focus:outline-none focus:border-brand transition-colors duration-300"/>
+          </div>
+          <div>
+            <label class="block font-body text-xs font-semibold uppercase tracking-widest text-on-surface-variant mb-2">Message</label>
+            <textarea rows="4" placeholder="How can we help you?"
+                      class="w-full bg-surface border border-secondary-container rounded-lg p-3 text-sm text-on-surface placeholder-on-surface-variant/40 focus:outline-none focus:border-brand transition-colors duration-300 resize-none"></textarea>
+          </div>
+          <button type="submit" class="glow-btn bg-brand text-white font-body text-sm font-bold tracking-widest uppercase py-3.5 rounded-lg flex items-center justify-center gap-2 relative overflow-hidden group">
+            <span class="absolute inset-0 bg-white/10 translate-x-[-110%] skew-x-12 group-hover:translate-x-[110%] transition-transform duration-500"></span>
+            <span class="material-symbols-outlined text-base">send</span>
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER WITH SOCIAL LINKS
+══════════════════════════════════════ -->
+<footer class="bg-surface-container-lowest border-t border-secondary-container">
+
+  <!-- Top footer -->
+  <div class="max-w-7xl mx-auto px-4 md:px-16 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+
+      <!-- Brand column -->
+      <div class="md:col-span-2">
+        <a href="index.html" class="font-display text-3xl font-black tracking-tighter text-brand flex items-center gap-1 mb-4">
+          GET FIT GYM<span class="logo-dot"></span>
+        </a>
+        <p class="font-body text-sm text-on-surface-variant leading-relaxed max-w-sm mb-6">
+          The pinnacle of professional-grade fitness. Precision engineering meets raw athletic power in a luxury environment built for results.
+        </p>
+        <!-- Social Links -->
+        <div class="flex gap-3">
+          <a href="#" aria-label="Instagram" class="social-btn w-10 h-10 flex items-center justify-center rounded-full border border-secondary-container text-on-surface-variant hover:bg-[#E1306C] hover:border-[#E1306C] hover:text-white">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" aria-label="Facebook" class="social-btn w-10 h-10 flex items-center justify-center rounded-full border border-secondary-container text-on-surface-variant hover:bg-[#1877F2] hover:border-[#1877F2] hover:text-white">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" aria-label="Twitter / X" class="social-btn w-10 h-10 flex items-center justify-center rounded-full border border-secondary-container text-on-surface-variant hover:bg-[#1DA1F2] hover:border-[#1DA1F2] hover:text-white">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="social-btn w-10 h-10 flex items-center justify-center rounded-full border border-secondary-container text-on-surface-variant hover:bg-[#FF0000] hover:border-[#FF0000] hover:text-white">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok" class="social-btn w-10 h-10 flex items-center justify-center rounded-full border border-secondary-container text-on-surface-variant hover:bg-on-background hover:border-on-background hover:text-background">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h5 class="font-display text-sm font-black uppercase tracking-widest text-on-background mb-5 flex items-center gap-2">
+          <span class="material-symbols-outlined text-brand text-base">link</span>Quick Links
+        </h5>
+        <ul class="space-y-3">
+          <li><a href="index.html"    class="font-body text-sm text-on-surface-variant hover:text-brand transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-brand text-sm">chevron_right</span>Home</a></li>
+          <li><a href="services.html" class="font-body text-sm text-on-surface-variant hover:text-brand transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-brand text-sm">chevron_right</span>Services</a></li>
+          <li><a href="#gallery"      class="font-body text-sm text-on-surface-variant hover:text-brand transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-brand text-sm">chevron_right</span>Gallery</a></li>
+          <li><a href="#reviews"      class="font-body text-sm text-on-surface-variant hover:text-brand transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-brand text-sm">chevron_right</span>Reviews</a></li>
+          <li><a href="#contact"      class="font-body text-sm text-on-surface-variant hover:text-brand transition-colors flex items-center gap-2"><span class="material-symbols-outlined text-brand text-sm">chevron_right</span>Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact info -->
+      <div>
+        <h5 class="font-display text-sm font-black uppercase tracking-widest text-on-background mb-5 flex items-center gap-2">
+          <span class="material-symbols-outlined text-brand text-base">contact_page</span>Contact
+        </h5>
+        <ul class="space-y-4">
+          <li class="flex items-start gap-2.5 text-sm text-on-surface-variant font-body">
+            <span class="material-symbols-outlined text-brand text-base mt-0.5">location_on</span>
+            123 Kinetic Way, Iron District, Addis Ababa
+          </li>
+          <li class="flex items-center gap-2.5 text-sm text-on-surface-variant font-body">
+            <span class="material-symbols-outlined text-brand text-base">phone</span>
+            (555) 123-4567
+          </li>
+          <li class="flex items-center gap-2.5 text-sm text-on-surface-variant font-body">
+            <span class="material-symbols-outlined text-brand text-base">mail</span>
+            info@getfitgym.com
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="border-t border-secondary-container/40">
+    <div class="max-w-7xl mx-auto px-4 md:px-16 py-5 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <p class="font-body text-xs text-on-surface-variant/60">© 2026 Get Fit Gym. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="#" class="font-body text-xs text-on-surface-variant/60 hover:text-brand transition-colors">Privacy Policy</a>
+        <a href="#" class="font-body text-xs text-on-surface-variant/60 hover:text-brand transition-colors">Terms of Service</a>
+        <a href="#" class="font-body text-xs text-on-surface-variant/60 hover:text-brand transition-colors">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════ -->
+<script>
+/* ── Scroll Progress Bar ── */
+const scrollBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (window.scrollY / total) * 100;
+  scrollBar.style.width = pct + '%';
+});
+
+/* ── Navbar scroll effect ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('!h-16', '!bg-background/95', '!border-brand/20', 'shadow-2xl');
+    navbar.classList.remove('h-20', 'bg-background/60');
+  } else {
+    navbar.classList.remove('!h-16', '!bg-background/95', '!border-brand/20', 'shadow-2xl');
+  }
+});
+
+/* ── Hamburger Menu ── */
+const hamburger     = document.getElementById('hamburger');
+const mobileMenu    = document.getElementById('mobile-menu');
+const backdrop      = document.getElementById('backdrop');
+const closeMenuBtn  = document.getElementById('close-menu');
+const mobNav        = document.getElementById('mob-nav');
+
+function openMenu() {
+  mobileMenu.classList.remove('translate-x-full');
+  backdrop.classList.remove('opacity-0', 'pointer-events-none');
+  backdrop.classList.add('opacity-100');
+  hamburger.classList.add('ham-open');
+  hamburger.setAttribute('aria-expanded', 'true');
+  mobNav.classList.add('mob-open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+  mobileMenu.classList.add('translate-x-full');
+  backdrop.classList.add('opacity-0', 'pointer-events-none');
+  backdrop.classList.remove('opacity-100');
+  hamburger.classList.remove('ham-open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  mobNav.classList.remove('mob-open');
+  document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', openMenu);
+closeMenuBtn.addEventListener('click', closeMenu);
+backdrop.addEventListener('click', closeMenu);
+
+// Close on mobile link click
+mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+/* ── Scroll-Reveal via IntersectionObserver ── */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('revealed');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ── FAQ Accordion ── */
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-trigger').addEventListener('click', () => {
+    const body  = item.querySelector('.faq-body');
+    const icon  = item.querySelector('.faq-icon');
+    const isOpen = body.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.faq-icon').forEach(i => { i.textContent = 'add'; i.style.transform = ''; });
+
+    if (!isOpen) {
+      body.classList.add('open');
+      icon.textContent = 'remove';
+      icon.style.transform = 'rotate(180deg)';
+    }
+  });
+});
+
+/* ── Reviews Slider ── */
+(function() {
+  const slider   = document.getElementById('slider');
+  const prevBtn  = document.getElementById('prevBtn');
+  const nextBtn  = document.getElementById('nextBtn');
+  const dotsWrap = document.getElementById('slider-dots');
+  const cards    = Array.from(slider.children);
+  let current    = 0;
+
+  function visible() { return window.innerWidth >= 768 ? 3 : 1; }
+  function maxIdx()  { return cards.length - visible(); }
+
+  // Build dots
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    const total = maxIdx() + 1;
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('button');
+      d.className = 'w-2 h-2 rounded-full transition-all duration-300 ' + (i === current ? 'bg-brand w-5' : 'bg-secondary-container');
+      d.addEventListener('click', () => { current = i; update(); });
+      dotsWrap.appendChild(d);
+    }
+  }
+
+  function update() {
+    current = Math.max(0, Math.min(current, maxIdx()));
+    const v   = visible();
+    const pct = current * (100 / v);
+    slider.style.transform = `translateX(-${pct}%)`;
+    buildDots();
+  }
+
+  nextBtn.addEventListener('click', () => { current = current < maxIdx() ? current + 1 : 0; update(); });
+  prevBtn.addEventListener('click', () => { current = current > 0 ? current - 1 : maxIdx(); update(); });
+
+  // Auto-slide
+  setInterval(() => { current = current < maxIdx() ? current + 1 : 0; update(); }, 5000);
+  window.addEventListener('resize', update);
+  buildDots();
+})();
+</script>
+</body>
+</html>
